@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Data and generated output (see data/README.md and scripts/reproduce.sh)
+data/frames
+results/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/

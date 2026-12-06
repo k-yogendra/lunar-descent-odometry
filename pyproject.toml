@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lunar-descent-odometry"
+version = "1.0.0"
+description = "Monocular visual odometry for a lunar descent: Lucas-Kanade, SIFT and trajectory reconstruction in plain NumPy."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yogendra Kumar" }]
+requires-python = ">=3.10"
+keywords = ["computer-vision", "visual-odometry", "optical-flow", "lucas-kanade", "sift", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["numpy>=1.24", "pillow>=10.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+lunar-odometry = "lunar_odometry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
